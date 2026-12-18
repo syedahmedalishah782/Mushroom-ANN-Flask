@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mushroom Classification</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            padding: 25px;
+        }
+
+        .container {
+            background: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #234;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background: #176b50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e0f4e9;
+            text-align: center;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Mushroom Classification</h1>
+
+    <p>Select mushroom characteristics to predict its class.</p>
+
+    <form method="POST">
+
+        {% for column, values in categories.items() %}
+
+            <label>{{ column.replace("_", " ").title() }}</label>
+
+            <select name="{{ column }}" required>
+
+                <option value="">Select {{ column }}</option>
+
+                {% for value in values %}
+
+                    <option value="{{ value }}">
+                        {{ value }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        {% endfor %}
+
+        <button type="submit">Predict Mushroom</button>
+
+    </form>
+
+    {% if result %}
+
+        <div class="result">
+            <h2>Prediction: {{ result }}</h2>
+            <p>Confidence: {{ probability }}%</p>
+        </div>
+
+    {% endif %}
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
